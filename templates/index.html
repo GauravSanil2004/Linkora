@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Turn long URLs into short, memorable links and understand how they perform.">
+  <title>Linkora — Short links. Clear insights.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar shell">
+    <a class="brand" href="/" aria-label="Linkora home"><span class="brand-mark">↗</span><span>linkora<span class="brand-dot">.</span></span></a>
+    <nav class="top-nav"><a href="#how-it-works">How it works</a><a href="#your-links">Your links</a><a class="nav-cta" href="#shorten">Create a link <span>↗</span></a></nav>
+  </header>
+
+  <main>
+    <section class="hero shell" id="shorten">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> SIMPLE LINKS. SMARTER INSIGHTS.</div>
+        <h1>Make every link<br> <span class="gradient-text">go further.</span></h1>
+        <p class="hero-description">Create clean, memorable short links and see what happens after you share them. No clutter. Just the essentials.</p>
+        <div class="trust-row"><span class="trust-icon">✓</span> Fast redirects <i></i><span class="trust-icon">✓</span> Click analytics <i></i><span class="trust-icon">✓</span> Your own aliases</div>
+      </div>
+      <div class="form-card glass-card">
+        <div class="card-heading"><div><span class="mini-label">LINK BUILDER</span><h2>Shorten a URL</h2></div><div class="link-icon">↗</div></div>
+        <form id="shorten-form" novalidate>
+          <label for="url">Destination URL</label>
+          <div class="input-wrap url-wrap"><span class="input-icon">⌁</span><input id="url" name="url" type="url" placeholder="https://your-long-link.com/page" maxlength="2048" autocomplete="url" required><button class="clear-input" type="button" id="clear-url" aria-label="Clear URL">×</button></div>
+          <div class="field-grid">
+            <div><label for="alias">Custom alias <span class="optional">OPTIONAL</span></label><div class="input-wrap"><input id="alias" name="alias" type="text" placeholder="your-name" maxlength="30" autocomplete="off"></div><small>3–30 letters, numbers, - or _</small></div>
+            <div><label for="expiry">Link expires <span class="optional">OPTIONAL</span></label><div class="select-wrap"><select id="expiry" name="expiry"><option value="">Never expires</option><option value="1">In 1 hour</option><option value="24">In 24 hours</option><option value="168">In 7 days</option><option value="720">In 30 days</option><option value="8760">In 1 year</option></select></div><small>Choose when the link stops working</small></div>
+          </div>
+          <button class="primary-button" id="submit-button" type="submit"><span class="button-label">Create short link</span><span class="button-arrow">↗</span></button>
+          <p class="form-footnote"><span class="lock-icon">♢</span> No account required. Your link is ready in seconds.</p>
+        </form>
+        <section id="result-panel" class="result-panel" hidden aria-live="polite">
+          <div class="result-success"><span class="success-check">✓</span><div><strong>Your link is ready!</strong><small>Copy it and share it anywhere.</small></div></div>
+          <div class="result-link-row"><a id="short-url" href="#" target="_blank" rel="noopener noreferrer"></a><button id="copy-button" class="copy-button" type="button">Copy</button></div>
+          <div class="result-actions"><a id="open-link" href="#" target="_blank" rel="noopener noreferrer">Open link ↗</a><button id="view-analytics" type="button">View analytics ↗</button></div>
+        </section>
+        <div id="form-error" class="form-error" role="alert" hidden></div>
+      </div>
+    </section>
+
+    <section class="metrics shell" aria-label="Product highlights">
+      <div class="metric"><span class="metric-icon purple">↗</span><div><strong>One-click</strong><small>link creation</small></div></div>
+      <div class="metric"><span class="metric-icon blue">⌁</span><div><strong>Real-time</strong><small>click tracking</small></div></div>
+      <div class="metric"><span class="metric-icon green">⌛</span><div><strong>Flexible</strong><small>link expiration</small></div></div>
+      <div class="metric"><span class="metric-icon orange">◇</span><div><strong>Custom</strong><small>short aliases</small></div></div>
+    </section>
+
+    <section class="workspace shell" id="your-links">
+      <div class="section-heading"><div><span class="mini-label">YOUR WORKSPACE</span><h2>Recently created</h2><p>Your recent links are saved in this browser.</p></div><button id="clear-history" class="text-button" type="button">Clear history</button></div>
+      <div id="history-list" class="history-list"><div class="empty-state"><div class="empty-graphic">↗</div><strong>No links yet</strong><span>Your newly created links will appear here.</span></div></div>
+    </section>
+
+    <section class="how-section" id="how-it-works"><div class="shell"><div class="center-heading"><span class="mini-label">A BETTER WAY TO SHARE</span><h2>Short links. <span class="gradient-text">Three simple steps.</span></h2><p>Everything you need to share smarter, without the busywork.</p></div>
+      <div class="steps-grid"><article class="step-card"><span class="step-number">01</span><div class="step-art art-link">↗</div><h3>Paste your link</h3><p>Drop in any long web address. Add a custom alias or choose when it should expire.</p></article><article class="step-card"><span class="step-number">02</span><div class="step-art art-spark">✳</div><h3>Make it memorable</h3><p>Get a compact link in seconds, ready to share in messages, posts, and campaigns.</p></article><article class="step-card"><span class="step-number">03</span><div class="step-art art-chart">▥</div><h3>See how it performs</h3><p>Track clicks, daily activity, and top referrers for every link you create.</p></article></div>
+    </div></section>
+  </main>
+  <footer class="footer shell"><a class="brand" href="/"><span class="brand-mark">↗</span><span>linkora<span class="brand-dot">.</span></span></a><span>Short links. Clear insights.</span><span class="footer-status"><i></i> All systems operational</span></footer>
+
+  <div class="modal-backdrop" id="analytics-modal" hidden>
+    <section class="analytics-modal" role="dialog" aria-modal="true" aria-labelledby="analytics-title">
+      <button class="modal-close" id="close-modal" type="button" aria-label="Close analytics">×</button>
+      <span class="mini-label">LINK PERFORMANCE</span><h2 id="analytics-title">Link analytics</h2><p class="analytics-original" id="analytics-original"></p>
+      <div class="analytics-stats"><div><small>Total clicks</small><strong id="total-clicks">0</strong></div><div><small>Created</small><strong id="created-date">—</strong></div><div><small>Expires</small><strong id="expiry-date">Never</strong></div></div>
+      <div class="chart-card"><div class="chart-title">Clicks over time <span>Last 30 days</span></div><div id="click-chart" class="click-chart"><p>No click activity yet.</p></div></div>
+      <div class="referrer-card"><h3>Top referrers</h3><div id="referrer-list"><p>No referrer data yet.</p></div></div>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
