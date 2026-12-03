@@ -44,13 +44,10 @@ def create_app(test_config=None):
     db.init_app(app)
 
     @app.after_request
-    def sec_headers(res):
-        res.headers.setdefault("X-Content-Type-Options", "nosniff")
-        res.headers.setdefault("X-Frame-Options", "DENY")
-        res.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
-        if request.path == "/" or request.path.startswith("/api/"):
-            res.headers.setdefault("Cache-Control", "no-store")
-        return res
+    def add_security_headers(response):
+        response.headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains; preload'
+        response.headers['Content-Security-Policy'] = "default-src 'self' https: 'unsafe-inline'; img-src 'self' data: https:"
+        return response
 
     @app.get("/")
     def index():
